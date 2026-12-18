@@ -1,0 +1,705 @@
+/*
+  The look comes from the eye chart on an optician's wall: black letters on white, set in Optician Sans,
+  with one red and one green line. Red and green also mean what they mean there: look again, and fine.
+*/
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#ffffff, #101413);
+  --wall: light-dark(#eef2f1, #080b0a);
+  --ink: light-dark(#141817, #e9efed);
+  --ink-soft: light-dark(#4c5754, #a5b1ad);
+  --line: light-dark(#cfd8d5, #2b3431);
+  --red: light-dark(#c4161c, #ff6b63);
+  --red-wash: light-dark(#fdeceb, #35100f);
+  --orange: light-dark(#b24a00, #ffa057);
+  --yellow: light-dark(#8a6400, #e8c04a);
+  --blue: light-dark(#3a5f8a, #8db6e2);
+  --green: light-dark(#00703c, #43c98a);
+  --green-wash: light-dark(#e3f4ea, #0a2a1b);
+  --on-green: light-dark(#ffffff, #04150c);
+  --mark: light-dark(#fff3c4, #3a3212);
+
+  --sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --mono: 'Atkinson Hyperlegible Mono Variable', ui-monospace, monospace;
+  --chart: 'Optician Sans', var(--sans);
+
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--wall);
+  -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+pre,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+h2,
+h3 {
+  line-height: 1.25;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+button,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+code,
+pre {
+  font-family: var(--mono);
+  font-size: 0.94em;
+}
+:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.95rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  background: transparent;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+.button:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.button.primary {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--on-green);
+}
+.button.primary:hover:not(:disabled) {
+  background: transparent;
+  color: var(--green);
+}
+.button.quiet {
+  border-color: var(--line);
+  font-weight: 500;
+}
+
+/* Long lines of code scroll inside their box instead of making these grids wider than the screen. */
+.finding,
+.places,
+.place,
+.fix,
+.opinion,
+.catalog,
+.catalog .rule {
+  grid-template-columns: minmax(0, 1fr);
+}
+.catalog figure {
+  min-width: 0;
+}
+
+/* Frame */
+
+.page {
+  max-width: 88rem;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3vw, 2.5rem) 4rem;
+}
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 1.1rem 0;
+}
+.wordmark {
+  font-family: var(--chart);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.12em;
+}
+.masthead nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+}
+.intro {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 46rem;
+  padding: 0.75rem 0 1.75rem;
+}
+.intro h1 {
+  font-size: clamp(1.6rem, 1.1rem + 2vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.intro p {
+  color: var(--ink-soft);
+}
+
+/* The exam: query on the left, what was found on the right */
+
+.exam {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+@media (min-width: 62rem) {
+  .exam {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+  .exam .query {
+    position: sticky;
+    top: 1rem;
+  }
+}
+.sheet {
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.sheet-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.sheet-bar h2 {
+  font-size: 1.05rem;
+}
+.sheet-bar .tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.sample {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink-soft);
+}
+.sample select {
+  min-height: 2.5rem;
+  max-width: 14rem;
+  padding: 0.3rem 0.5rem;
+  border: 1.5px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.cm-editor {
+  min-height: 20rem;
+  max-height: min(70vh, 46rem);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1rem;
+}
+.cm-editor.cm-focused {
+  outline: 3px solid var(--green);
+  outline-offset: -1px;
+}
+.cm-editor .cm-scroller {
+  font-family: var(--mono);
+  line-height: 1.6;
+  overflow: auto;
+}
+.cm-editor .cm-content {
+  padding: 0.9rem 0;
+  caret-color: var(--ink);
+}
+.cm-editor .cm-gutters {
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+}
+.cm-editor .cm-cursor {
+  border-left-color: var(--ink);
+}
+.cm-editor .cm-placeholder {
+  color: var(--ink-soft);
+}
+.cm-editor .cm-selectionBackground,
+.cm-editor.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground {
+  background: light-dark(#cfe7da, #1d4a35);
+}
+.found {
+  --tone: var(--blue);
+  text-decoration: underline 2px var(--tone);
+  text-underline-offset: 0.28em;
+  cursor: pointer;
+}
+.found.active {
+  background: var(--mark);
+}
+.Critical {
+  --tone: var(--red);
+}
+.High {
+  --tone: var(--orange);
+}
+.Medium {
+  --tone: var(--yellow);
+}
+.Low {
+  --tone: var(--blue);
+}
+.syntax-error {
+  background: var(--red-wash);
+  text-decoration: underline wavy var(--red);
+  text-underline-offset: 0.28em;
+}
+
+/* The result: 20 checks, so a healthy query reads 20/20 */
+
+.score {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  padding: 1.1rem 1.25rem;
+}
+.score .acuity {
+  font-family: var(--chart);
+  font-size: clamp(2.8rem, 2rem + 3.2vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+.score .summary {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.score .detail {
+  color: var(--ink-soft);
+}
+.bars {
+  height: 4px;
+  background: linear-gradient(90deg, var(--green) var(--passed), var(--red) var(--passed));
+}
+.healthy {
+  padding: 1rem 1.25rem 1.25rem;
+}
+.fix-all {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--green-wash);
+}
+.fix-all p {
+  flex: 1 1 16rem;
+}
+
+.finding {
+  display: grid;
+  gap: 0.7rem;
+  padding: 1.15rem 1.25rem 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.finding header {
+  display: grid;
+  gap: 0.15rem;
+}
+.finding .urgency {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--tone);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.finding .urgency::before {
+  content: '';
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--tone);
+}
+.finding h3 {
+  font-size: 1.2rem;
+}
+.places {
+  display: grid;
+  gap: 0.9rem;
+}
+.place {
+  display: grid;
+  gap: 0.5rem;
+}
+.line {
+  margin-right: 0.5rem;
+  padding: 0 0.45rem;
+  border: 1.5px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper);
+  font-weight: 600;
+  cursor: pointer;
+}
+.line:hover,
+.line[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--mark);
+}
+.depends {
+  color: var(--ink-soft);
+}
+.fix {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+}
+.fix .note {
+  color: var(--ink-soft);
+}
+.diff {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  line-height: 1.5;
+}
+.diff > span {
+  display: block;
+  padding: 0.3rem 0.7rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.diff .out {
+  background: var(--red-wash);
+}
+.diff .in {
+  background: var(--green-wash);
+}
+.finding details summary {
+  width: fit-content;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.finding details p {
+  margin-top: 0.4rem;
+}
+
+.notice {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.25rem;
+}
+.notice h3 {
+  font-size: 1.2rem;
+}
+.notice h2 {
+  font-size: 1.2rem;
+}
+
+/* The eye chart, shown while there is nothing to examine */
+
+.eye-chart {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  padding: 2rem 1rem 1.75rem;
+  font-family: var(--chart);
+  line-height: 1;
+  text-align: center;
+}
+.eye-chart span {
+  display: block;
+  padding-left: 0.35em; /* evens out the spacing after the last letter */
+  letter-spacing: 0.35em;
+}
+.eye-chart .red-line,
+.eye-chart .green-line {
+  width: min(22rem, 90%);
+  height: 4px;
+}
+.eye-chart .red-line {
+  background: var(--red);
+}
+.eye-chart .green-line {
+  background: var(--green);
+}
+.eye-chart + p {
+  padding: 0 1.25rem 1.5rem;
+  text-align: center;
+}
+
+/* Below the exam */
+
+.block {
+  margin-top: 3.25rem;
+}
+.block > h2 {
+  font-size: 1.6rem;
+}
+.block > .lead {
+  max-width: 46rem;
+  margin-top: 0.35rem;
+  color: var(--ink-soft);
+}
+.opinions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+.opinion {
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+  padding: 1.25rem;
+}
+.opinion h3 {
+  font-size: 1.2rem;
+}
+.opinion .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+.opinion label.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  cursor: pointer;
+}
+.opinion input[type='checkbox'] {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--green);
+}
+.opinion progress {
+  flex: 1 1 10rem;
+  height: 0.75rem;
+  accent-color: var(--green);
+}
+.opinion summary {
+  width: fit-content;
+  margin-bottom: 0.6rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.answer {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.9rem 1rem;
+  border-left: 4px solid var(--green);
+  background: var(--wall);
+}
+.answer > p:first-child {
+  font-size: 1.15rem;
+}
+.preview {
+  max-height: 15rem;
+  overflow: auto;
+  padding: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--wall);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.opinion textarea {
+  width: 100%;
+  min-height: 9rem;
+  padding: 0.8rem;
+  border: 1.5px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper);
+  font-family: var(--mono);
+  font-size: 1rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+.check-result {
+  display: grid;
+  gap: 0.8rem;
+}
+.checks {
+  display: grid;
+  gap: 0.45rem;
+}
+.checks li {
+  display: grid;
+  grid-template-columns: 1.4rem 1fr;
+  gap: 0.4rem;
+}
+.checks .ok::before,
+.checks .look::before {
+  font-weight: 700;
+}
+.checks .ok::before {
+  content: '✓';
+  color: var(--green);
+}
+.checks .look::before {
+  content: '!';
+  padding-left: 0.3rem;
+  color: var(--red);
+}
+
+.catalog {
+  display: grid;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+.catalog h3 {
+  margin-bottom: 0.6rem;
+  font-size: 1.15rem;
+}
+.catalog details {
+  border-top: 1px solid var(--line);
+}
+.catalog details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.catalog summary {
+  padding: 0.7rem 0.25rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.catalog summary:hover {
+  background: var(--paper);
+}
+.catalog .rule {
+  display: grid;
+  gap: 0.9rem;
+  padding: 0.25rem 0.25rem 1.5rem;
+}
+.catalog .rule > p {
+  max-width: 46rem;
+}
+.catalog .examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1rem;
+}
+.catalog .examples figure {
+  border-top: 4px solid var(--red);
+  background: var(--paper);
+}
+.catalog .examples figure + figure {
+  border-color: var(--green);
+}
+.catalog .examples figcaption {
+  padding: 0.6rem 0.9rem 0;
+  color: var(--ink-soft);
+}
+.catalog .examples pre {
+  overflow-x: auto;
+  padding: 0.5rem 0.9rem 0.9rem;
+}
+.catalog .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.5rem 2.5rem;
+  margin-top: 1.25rem;
+}
+.facts dt {
+  font-weight: 700;
+}
+.footer {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+}
+
+@media (max-width: 40rem) {
+  .score {
+    padding: 1rem;
+  }
+  .finding,
+  .fix-all,
+  .notice {
+    padding-inline: 1rem;
+  }
+  .cm-editor {
+    min-height: 14rem;
+    max-height: 55vh;
+  }
+  .sheet-bar .tools {
+    flex-wrap: nowrap;
+    width: 100%;
+  }
+  .sample,
+  .sample select {
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

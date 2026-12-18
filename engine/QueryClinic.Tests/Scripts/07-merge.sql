@@ -1,0 +1,1 @@
+MERGE dbo.Stock AS t USING dbo.StockDelta AS s ON t.ProductId = s.ProductId WHEN MATCHED THEN UPDATE SET t.Qty = t.Qty + s.Qty WHEN NOT MATCHED BY TARGET THEN INSERT (ProductId, Qty) VALUES (s.ProductId, s.Qty) OUTPUT $action, inserted.ProductId;

@@ -1,0 +1,1 @@
+;WITH d AS (SELECT ROW_NUMBER() OVER (PARTITION BY Email ORDER BY CustomerId) AS rn FROM dbo.Customers) DELETE FROM d WHERE rn > 1;

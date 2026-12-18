@@ -1,0 +1,1 @@
+WITH tree AS (SELECT Id, ParentId, 0 AS lvl FROM dbo.Nodes WHERE ParentId IS NULL UNION ALL SELECT n.Id, n.ParentId, t.lvl + 1 FROM dbo.Nodes AS n JOIN tree AS t ON n.ParentId = t.Id) SELECT * FROM tree OPTION (MAXRECURSION 0);
