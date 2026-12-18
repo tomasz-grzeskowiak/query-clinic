@@ -96,7 +96,9 @@ npm run dev        # http://localhost:5173/query-clinic/
 
 ## Credits
 
-Made by [Tomasz Grześkowiak](https://tomasz-grzeskowiak.github.io/), with AI-assisted development.
+Made by [Tomasz Grześkowiak](https://tomasz-grzeskowiak.github.io/)
+([this project in my portfolio](https://tomasz-grzeskowiak.github.io/#/project/query-clinic)), with
+AI-assisted development.
 
 Built on ScriptDom (MIT), WebLLM (Apache 2.0), CodeMirror (MIT) and React (MIT). The optional model is
 Qwen2.5-Coder 1.5B (Apache 2.0). Typefaces: Optician Sans and Atkinson Hyperlegible (SIL OFL 1.1).
