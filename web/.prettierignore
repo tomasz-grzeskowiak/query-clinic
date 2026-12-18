@@ -1,0 +1,5 @@
+dist
+public/engine
+package-lock.json
+test-results
+playwright-report

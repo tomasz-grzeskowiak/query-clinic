@@ -1,0 +1,1 @@
+SELECT c.CustomerId, STUFF((SELECT ',' + CAST(o.OrderId AS varchar(20)) FROM dbo.Orders AS o WHERE o.CustomerId = c.CustomerId FOR XML PATH(''), TYPE).value('.', 'varchar(max)'), 1, 1, '') AS Ids FROM dbo.Customers AS c;

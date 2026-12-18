@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="QueryClinic.Rules/QueryClinic.Rules.csproj" />
+  <Project Path="QueryClinic.Tests/QueryClinic.Tests.csproj" />
+  <Project Path="QueryClinic.Wasm/QueryClinic.Wasm.csproj" />
+</Solution>

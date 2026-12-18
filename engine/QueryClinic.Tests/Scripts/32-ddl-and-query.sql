@@ -1,0 +1,3 @@
+CREATE TABLE dbo.Orders (OrderId int IDENTITY(1,1) NOT NULL CONSTRAINT PK_Orders PRIMARY KEY CLUSTERED, CustomerId int NULL, OrderDate datetime2(0) NOT NULL);
+CREATE NONCLUSTERED INDEX IX_Orders_Date ON dbo.Orders (OrderDate DESC) INCLUDE (CustomerId) WHERE CustomerId IS NOT NULL WITH (DATA_COMPRESSION = PAGE);
+SELECT CustomerId FROM dbo.Orders WHERE OrderDate >= '2025-01-01';

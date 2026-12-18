@@ -1,0 +1,1 @@
+SELECT * FROM dbo.Prices FOR SYSTEM_TIME AS OF '2025-01-01' AS p WHERE p.ProductId = 5;

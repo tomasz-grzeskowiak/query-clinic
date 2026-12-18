@@ -1,0 +1,1 @@
+SELECT OrderId FROM dbo.Orders WHERE Status = @s OPTION (RECOMPILE, MAXDOP 1);
