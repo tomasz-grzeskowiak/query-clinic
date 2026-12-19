@@ -50,7 +50,11 @@ WHERE NOT EXISTS (SELECT 1 FROM dbo.Orders AS o WHERE o.CustomerId = c.CustomerI
   AND c.Created >= '20250101' AND c.Created < '20250201';`
 
 await Promise.all([
-  shoot('diagnosis', { width: 1280, height: 860 }),
+  shoot('measured', {
+    width: 1280,
+    height: 1240,
+    prepare: (page) => scrollToHeading(page, 'Does it make a difference?'),
+  }),
   shoot('fixes', {
     width: 1280,
     height: 860,

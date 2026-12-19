@@ -1,6 +1,7 @@
 import { model } from '../lib/ai-protocol.ts'
 import { longestForModel } from '../lib/prompt.ts'
 import { useModel } from '../lib/useModel.ts'
+import { trial } from '../lib/trial.ts'
 
 /** A small language model that says what the query does, for comparing with what it was meant to do. */
 export function PlainWords({ sql, readable }: { sql: string; readable: boolean }) {
@@ -94,8 +95,8 @@ export function PlainWords({ sql, readable }: { sql: string; readable: boolean }
           <p>{answer.text || 'Reading…'}</p>
           {answer.sql !== sql && <p className="depends">The query has changed since then.</p>}
           <p className="depends">
-            It can be wrong. In a trial it described 43 of 50 short scripts correctly, but only 2 of
-            5 longer ones.
+            It can be wrong. In a trial it described {trial.short.right} of {trial.short.of} short
+            scripts correctly, but only {trial.longer.right} of {trial.longer.of} longer ones.
           </p>
         </div>
       )}

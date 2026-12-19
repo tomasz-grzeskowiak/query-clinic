@@ -11,5 +11,8 @@
     <ProjectReference Include="../QueryClinic.Rules/QueryClinic.Rules.csproj" />
     <Using Include="Xunit" />
     <None Include="Scripts/*.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../web/src/lib/measurements.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../trial/results.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../trial/queries/*.sql" LinkBase="queries" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

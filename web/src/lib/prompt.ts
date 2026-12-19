@@ -50,10 +50,9 @@ export function sqlFrom(answer: string): string {
 /**
  * Asks the small model in the browser to say what the query does.
  *
- * In trials, models of this size got 7 of 10 rewritten queries past the check at best, and about one in
- * five of their explanations of a problem was wrong. So finding, explaining and fixing stays with the
- * rules. Reading a query back in plain words, which the rules cannot do at all, went better: 43 of 50
- * short scripts, though only 2 of 5 longer ones.
+ * In a trial, models of this size rewrote at most 3 of 10 queries well. So finding, explaining and
+ * fixing stays with the rules. Reading a query back in plain words, which the rules cannot do at all,
+ * went better. The answers are in trial/results.json.
  */
 export function describeMessages(sql: string) {
   return [

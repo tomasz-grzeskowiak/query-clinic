@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Catalog } from './components/Catalog.tsx'
 import { ChatHelp } from './components/ChatHelp.tsx'
 import { Editor, type EditorHandle, type Mark } from './components/Editor.tsx'
+import { Measured } from './components/Measured.tsx'
 import { PlainWords } from './components/PlainWords.tsx'
 import { Report } from './components/Report.tsx'
 import { applyEdits, applySafeFixes } from './lib/edits.ts'
@@ -22,6 +23,7 @@ export function App() {
       <header className="masthead">
         <p className="wordmark">QUERY CLINIC</p>
         <nav aria-label="Page">
+          <a href="#measured">Measured</a>
           <a href="#checks">The checks</a>
           <a href="#about">How it works</a>
           <a href="https://github.com/tomasz-grzeskowiak/query-clinic">Source code</a>
@@ -187,6 +189,7 @@ function Clinic({ engine }: { engine: Engine }) {
         </div>
       </section>
 
+      <Measured rules={rules} />
       <Catalog rules={catalog} onTry={open} />
     </>
   )

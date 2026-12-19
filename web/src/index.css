@@ -600,6 +600,70 @@ pre {
   color: var(--red);
 }
 
+.measured {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  margin: 1rem 0;
+}
+@media (min-width: 62rem) {
+  .measured {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  }
+}
+.measured .sheet {
+  position: relative; /* keeps the hidden words for screen readers inside the scrolled part */
+  overflow-x: auto;
+  border-top: 3px solid var(--green);
+}
+.measured .sheet:last-child {
+  border-top-color: var(--red);
+}
+.measured table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.measured caption {
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  text-align: left;
+}
+.measured :is(th, td) {
+  padding: 0.6rem 1rem;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.measured thead th {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+.measured tbody th {
+  min-width: 11rem;
+  font-weight: 400;
+}
+.measured small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+.measured td {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.measured .was,
+.measured .no-gain {
+  color: var(--ink-soft);
+}
+.measured .now {
+  font-weight: 700;
+}
+.measured .gain {
+  color: var(--green);
+  font-weight: 700;
+}
+
 .catalog {
   display: grid;
   gap: 2rem;

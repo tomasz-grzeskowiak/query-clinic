@@ -101,6 +101,14 @@ test('explains what is missing without WebGPU', async ({ page }) => {
   await expect(page.getByText(/It needs WebGPU/)).toBeVisible()
 })
 
+test('shows what the fixes did on a real server', async ({ page }) => {
+  const row = (name: RegExp) => page.locator('#measured').getByRole('row', { name })
+  await expect(row(/Calculation on a column/)).toContainText('36× fewer pages')
+  await expect(row(/Counts rows just to see/)).toContainText('None')
+  await page.locator('.finding').getByText('Why it matters').nth(1).click()
+  await expect(page.getByText('from 6,366 to 179 pages read')).toBeVisible()
+})
+
 test('sends the query nowhere', async ({ page, baseURL }) => {
   const outside: string[] = []
   page.on('request', (r) => {

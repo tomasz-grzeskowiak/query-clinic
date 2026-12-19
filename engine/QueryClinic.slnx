@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="QueryClinic.Measure/QueryClinic.Measure.csproj" />
   <Project Path="QueryClinic.Rules/QueryClinic.Rules.csproj" />
   <Project Path="QueryClinic.Tests/QueryClinic.Tests.csproj" />
   <Project Path="QueryClinic.Wasm/QueryClinic.Wasm.csproj" />
