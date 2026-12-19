@@ -1,0 +1,11 @@
+DECLARE @id int;
+DECLARE c CURSOR LOCAL FAST_FORWARD FOR SELECT OrderId FROM dbo.Orders WHERE Status = 'New';
+OPEN c;
+FETCH NEXT FROM c INTO @id;
+WHILE @@FETCH_STATUS = 0
+BEGIN
+    UPDATE dbo.Orders SET Total = Total * 1.25 WHERE OrderId = @id;
+    FETCH NEXT FROM c INTO @id;
+END;
+CLOSE c;
+DEALLOCATE c;

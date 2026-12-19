@@ -1,0 +1,749 @@
+{
+  "asked": "2026-12-18",
+  "describe": [
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "trial/queries/01.sql",
+      "length": "short",
+      "answer": "Lists the orders from March 2025, ordered by total amount in descending order.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "trial/queries/02.sql",
+      "length": "short",
+      "answer": "Counts the number of open orders for each customer in Denmark.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "trial/queries/03.sql",
+      "length": "short",
+      "answer": "Lists products that are not in any order lines and belong to the 'Toys' category.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "trial/queries/04.sql",
+      "length": "short",
+      "answer": "This stored procedure finds the user ID and email for a given name in the Users table.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "trial/queries/05.sql",
+      "length": "short",
+      "answer": "This script updates the total price of orders that are still in the 'New' status by 25%.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "trial/queries/06.sql",
+      "length": "short",
+      "answer": "Selects orders placed within the last 30 days and with an open status.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "trial/queries/07.sql",
+      "length": "short",
+      "answer": "Lists the names of customers who have placed orders in January 2025.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "trial/queries/08.sql",
+      "length": "short",
+      "answer": "Lists the top 10 open orders, including their IDs, dates, and total amounts.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "trial/queries/09.sql",
+      "length": "short",
+      "answer": "Searches for orders by customer ID and status, excluding orders with NULL total.",
+      "right": false,
+      "problem": "Misses that \"<> NULL\" is never true, so the procedure returns no rows."
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "trial/queries/10.sql",
+      "length": "short",
+      "answer": "Calculates the total for orders placed in March 2025, where the total is more than 125% of the original total.",
+      "right": false,
+      "problem": "The condition is a total above 800, not a comparison with an original total."
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/01-function-on-column.sql",
+      "length": "short",
+      "answer": "Selects all orders from the Orders table where the order date is in 2025.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/02-cross-apply-top.sql",
+      "length": "short",
+      "answer": "Lists the customer IDs and the top three order IDs for each customer, ordered by the order date in descending order.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/03-table-hints.sql",
+      "length": "short",
+      "answer": "Lists all order IDs from the Orders table, joined with the OrderLines table on the same order ID, using NOLOCK to avoid locking the tables.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/04-update-from-join.sql",
+      "length": "short",
+      "answer": "Updates the status of orders for customers in Denmark to 'X'.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/05-delete-all.sql",
+      "length": "short",
+      "answer": "Deletes all records from the Staging table.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/06-delete-top-output.sql",
+      "length": "short",
+      "answer": "Deletes up to 1000 log entries from the AppLog table that are older than 30 days, and stores the IDs of the deleted entries in the @d table.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/07-merge.sql",
+      "length": "short",
+      "answer": "Merges stock data from `StockDelta` into `Stock`, updating quantities if the product already exists or inserting new records if it doesn't.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/08-catch-all-procedure.sql",
+      "length": "short",
+      "answer": "This stored procedure returns order IDs and dates for orders made by a specific customer or after a certain date.",
+      "right": false,
+      "problem": "Both filters apply together and both are optional, so \"or\" is wrong."
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/09-cursor.sql",
+      "length": "short",
+      "answer": "This script updates the total price of each order by 25% if the order ID is found in the Orders table.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/10-temp-table.sql",
+      "length": "short",
+      "answer": "Creates a temporary table with the total sales for each customer, sorts it by total sales, and displays the results.",
+      "right": false,
+      "problem": "Nothing is sorted by total sales; the index is on the customer."
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/11-window-frame.sql",
+      "length": "short",
+      "answer": "Calculates the running total of orders for each customer, ordered by the date of each order.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/12-recursive-cte.sql",
+      "length": "short",
+      "answer": "Generates a tree structure from the nodes table, starting from the root nodes and recursively adding their children.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/13-pivot.sql",
+      "length": "short",
+      "answer": "Calculates the total sales for each customer in 2024 and 2025, and returns the results in a pivot table.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/14-string-agg.sql",
+      "length": "short",
+      "answer": "Lists each customer's orders, separated by commas, ordered by the date of each order.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/15-openjson.sql",
+      "length": "short",
+      "answer": "Extracts data from a JSON string and returns the IDs and names of the items.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/16-for-xml.sql",
+      "length": "short",
+      "answer": "Lists each customer's orders as a comma-separated string.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/17-dynamic-sql.sql",
+      "length": "short",
+      "answer": "Executes a query to find users with a specific name.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/18-offset-fetch.sql",
+      "length": "short",
+      "answer": "Skips the first @skip rows and fetches the next 50 rows from the orders table, ordered by the order date in descending order.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/19-comma-join.sql",
+      "length": "short",
+      "answer": "Lists the names of customers and the order IDs of their orders.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/20-bracketed-names.sql",
+      "length": "short",
+      "answer": "Retrieves the order details for the order with ID 10.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/21-try-catch.sql",
+      "length": "short",
+      "answer": "Attempts to deduct a specified amount from an account, rolling back the transaction if the operation fails.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/22-iif-try-cast.sql",
+      "length": "short",
+      "answer": "Counts the number of codes that are not numbers and categorizes them based on their level.",
+      "right": false,
+      "problem": "Nothing is counted: every matching code gets a 0 or a 1. The LIKE filter is missing."
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/23-temporal.sql",
+      "length": "short",
+      "answer": "Retrieves the prices for product 5 as of January 1, 2025.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/24-go-batches.sql",
+      "length": "short",
+      "answer": "Counts the total number of orders in the Shop database. Returns the top 10 orders from the Orders table.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/25-scalar-udf.sql",
+      "length": "short",
+      "answer": "Selects customer IDs where the phone number, cleaned by a function, matches the provided parameter.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/26-query-hints.sql",
+      "length": "short",
+      "answer": "Executes the query with the specified status and optimizes it for a single processor core.",
+      "right": false,
+      "problem": "Does not say what is returned: the order IDs."
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/27-outer-apply-tvf.sql",
+      "length": "short",
+      "answer": "Joins customers with their most recent order.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/28-while-table-variable.sql",
+      "length": "short",
+      "answer": "This script checks for any uncompleted tasks and completes the first one found.",
+      "right": false,
+      "problem": "The loop goes on until every row is done, not only the first."
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/29-grouping-sets.sql",
+      "length": "short",
+      "answer": "Calculates the total sales for each country and city, and for each country separately.",
+      "right": false,
+      "problem": "The grand total is missing."
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/30-delete-duplicates.sql",
+      "length": "short",
+      "answer": "Deletes customers with duplicate customer IDs, keeping only the first occurrence.",
+      "right": false,
+      "problem": "The duplicates are found by email, not by customer ID."
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/31-at-time-zone.sql",
+      "length": "short",
+      "answer": "Converts the creation date and time of events to the local time in Central European Standard Time.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/32-ddl-and-query.sql",
+      "length": "short",
+      "answer": "Lists all customer IDs who placed orders after January 1, 2025.",
+      "right": false,
+      "problem": "Leaves out that the table and the index are created first."
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/33-not-in.sql",
+      "length": "short",
+      "answer": "Lists all customers who have not placed any orders.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/34-union-ordinal.sql",
+      "length": "short",
+      "answer": "Combines the names from both the Customers and Suppliers tables and sorts them alphabetically by the Name column.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/35-insert-exec.sql",
+      "length": "short",
+      "answer": "Inserts two rows into a temporary table and one row into a regular table.",
+      "right": false,
+      "problem": "The two rows go into the regular table; the temporary one gets the rows of a procedure."
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/36-raiserror.sql",
+      "length": "short",
+      "answer": "Checks if no rows were affected by the last query and raises an error if true.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/37-xml-nodes.sql",
+      "length": "short",
+      "answer": "Extracts the integer values from XML nodes under the '/r/i' path.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/38-exec-output.sql",
+      "length": "short",
+      "answer": "Calculates the total amount for a specific customer and returns it.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/39-sql2022.sql",
+      "length": "short",
+      "answer": "Generates a series of dates from 1 to 10, grouping them by week.",
+      "right": false,
+      "problem": "A series of numbers, not dates, and the number 5 is left out."
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "engine/QueryClinic.Tests/Scripts/40-alter-index.sql",
+      "length": "short",
+      "answer": "Rebuilds the index on the Orders table, allowing parallel processing and using up to 4 processors. Updates statistics for the Orders table using a full scan.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "sample: Orders report",
+      "length": "longer",
+      "answer": "Lists customers with open orders from March 2025, including their details and the order status.",
+      "right": false,
+      "problem": "Misses the filter \"ShippedDate = NULL\", because of which no row comes back."
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "sample: Customers who never ordered",
+      "length": "longer",
+      "answer": "Selects customer details for those not in any orders, from Denmark, and created in January 2025.",
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "sample: Search procedure",
+      "length": "longer",
+      "answer": "This stored procedure searches for customers by name and country. If a name is provided, it filters customers by that name. If no name is provided, it returns the top 100 customers regardless of country.",
+      "right": false,
+      "problem": "Without a name the country does count."
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "sample: Nightly clean-up",
+      "length": "longer",
+      "answer": "This script deletes orders older than one year, archives them, and removes any associated order lines. It also deletes any order staging records.",
+      "right": false,
+      "problem": "The orders themselves are not deleted, only their lines."
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "sample: A healthy query",
+      "length": "longer",
+      "answer": "Calculates the total spent by each customer in the year 2025, and returns the top 10 customers with the highest total spent.",
+      "right": false,
+      "problem": "Returns everyone who spent more than 10,000, not the top 10."
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "trial/queries/01.sql",
+      "length": "short",
+      "answer": "It retrieves all orders from March 2025 and sorts them by total amount in descending order.",
+      "right": true
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "trial/queries/02.sql",
+      "length": "short",
+      "answer": "It counts the number of open orders for each customer from Denmark, but only shows the names of customers who have at least one open order.",
+      "right": true
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "trial/queries/03.sql",
+      "length": "short",
+      "answer": "It finds all toys by filtering out any products that have been ordered, then sorts them by name.",
+      "right": false,
+      "problem": "Nothing is sorted."
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "trial/queries/04.sql",
+      "length": "short",
+      "answer": "This procedure searches for a user by name and returns their ID and email.",
+      "right": true
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "trial/queries/05.sql",
+      "length": "short",
+      "answer": "It updates the total price of every order by 25% for those marked as \"New\" status, starting from the first order and continuing until all matching orders are processed.",
+      "right": true
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "trial/queries/06.sql",
+      "length": "short",
+      "answer": "It finds all orders that are less than 30 days old and have an \"Open\" status, then lists them along with the customer and total amount.",
+      "right": true
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "trial/queries/07.sql",
+      "length": "short",
+      "answer": "It retrieves all orders for customers who bought between January 1st and January 31st, 2025, and lists each customer's name along with their order ID and date.",
+      "right": true
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "trial/queries/08.sql",
+      "length": "short",
+      "answer": "It retrieves the top 10 open orders from the Orders table, ignoring any locked data, and displays their order ID, date, and total amount.",
+      "right": false,
+      "problem": "NOLOCK reads locked rows too, it does not skip them."
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "trial/queries/09.sql",
+      "length": "short",
+      "answer": "This procedure searches for orders by customer ID or status, skipping any orders where the total amount is zero.",
+      "right": false,
+      "problem": "The filters apply together, and the condition is about NULL, not zero."
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "trial/queries/10.sql",
+      "length": "short",
+      "answer": "It finds all orders from March 2025 where the total amount is greater than $1,000.",
+      "right": false,
+      "problem": "The condition is a total above 800, not above 1,000."
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "engine/QueryClinic.Tests/Scripts/04-update-from-join.sql",
+      "length": "short",
+      "answer": "Updates the status of orders to 'X' for customers in Denmark.",
+      "right": true
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "engine/QueryClinic.Tests/Scripts/06-delete-top-output.sql",
+      "length": "short",
+      "answer": "It deletes 1,000 old log entries from the AppLog table and returns the deleted log IDs to a variable.",
+      "right": false,
+      "problem": "Does not say that \"old\" means 30 days."
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "engine/QueryClinic.Tests/Scripts/09-cursor.sql",
+      "length": "short",
+      "answer": "It updates every order's total price by 25% by looping through all orders and applying the change to each one.",
+      "right": true
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "engine/QueryClinic.Tests/Scripts/11-window-frame.sql",
+      "length": "short",
+      "answer": "It calculates a running total for each customer by adding up their order totals, showing the cumulative sum of orders for that customer up to the current one.",
+      "right": true
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "engine/QueryClinic.Tests/Scripts/12-recursive-cte.sql",
+      "length": "short",
+      "answer": "This query builds a family tree by starting with nodes that have no parent, then recursively adding their children, and stops when it hits a maximum recursion limit.",
+      "right": false,
+      "problem": "MAXRECURSION 0 means that there is no limit."
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "engine/QueryClinic.Tests/Scripts/13-pivot.sql",
+      "length": "short",
+      "answer": "It shows the total sales for 2024 and 2025 for each customer, but the query has a syntax error that prevents it from running.",
+      "right": false,
+      "problem": "The query has no syntax error."
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "engine/QueryClinic.Tests/Scripts/14-string-agg.sql",
+      "length": "short",
+      "answer": "It lists every order ID for each customer, separated by commas, and sorts them by the order date.",
+      "right": true
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "engine/QueryClinic.Tests/Scripts/16-for-xml.sql",
+      "length": "short",
+      "answer": "This query retrieves a list of customer IDs by pulling their order IDs from a separate table, combining them into a single string, and then splitting that string back into individual IDs.",
+      "right": false,
+      "problem": "Nothing is split back; the order IDs of each customer become one text."
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "engine/QueryClinic.Tests/Scripts/21-try-catch.sql",
+      "length": "short",
+      "answer": "It attempts to deduct a value from a specific account balance, but rolls back the change if any errors occur during the transaction.",
+      "right": true
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "engine/QueryClinic.Tests/Scripts/23-temporal.sql",
+      "length": "short",
+      "answer": "It retrieves all price records from the Prices table that are valid as of January 1, 2025, specifically for the product with ID 5.",
+      "right": true
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "engine/QueryClinic.Tests/Scripts/27-outer-apply-tvf.sql",
+      "length": "short",
+      "answer": "It retrieves the customer ID and the last order ID for each customer by using a special join method.",
+      "right": true
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "engine/QueryClinic.Tests/Scripts/29-grouping-sets.sql",
+      "length": "short",
+      "answer": "It calculates the total sales for each country and city, but it also includes the country total in the city total, which can cause double-counting.",
+      "right": false,
+      "problem": "Nothing is counted twice, and the grand total is missing."
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "engine/QueryClinic.Tests/Scripts/30-delete-duplicates.sql",
+      "length": "short",
+      "answer": "This deletes all customers except the one with the highest row number for each email address.",
+      "right": false,
+      "problem": "Keeps the customer with the lowest ID for each email address, not the highest."
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "engine/QueryClinic.Tests/Scripts/33-not-in.sql",
+      "length": "short",
+      "answer": "This finds all customers who have never made a purchase.",
+      "right": true
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "engine/QueryClinic.Tests/Scripts/39-sql2022.sql",
+      "length": "short",
+      "answer": "It retrieves the 5th week value from a list of 10 weeks, but only if that specific week value is not 5.",
+      "right": false,
+      "problem": "Returns the numbers 1 to 10 without 5, each with the start of the current week."
+    }
+  ],
+  "rewrite": [
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "trial/queries/01.sql",
+      "answer": "SELECT o.OrderId, o.CustomerId, o.Total\nFROM dbo.Orders AS o\nWHERE o.OrderDate >= '20250101' AND o.OrderDate < '20260101' AND MONTH(o.OrderDate) = 3\nORDER BY o.Total DESC;",
+      "passesCheck": true,
+      "right": false,
+      "problem": "The month is still calculated from the column."
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "trial/queries/02.sql",
+      "answer": "SELECT c.Name, COUNT(o.OrderId) AS OpenOrders\nFROM dbo.Customers AS c\nLEFT JOIN dbo.Orders AS o ON o.CustomerId = c.CustomerId AND o.Status = 'Open'\nWHERE c.Country = 'DK'\nGROUP BY c.Name;",
+      "passesCheck": true,
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "trial/queries/03.sql",
+      "answer": "SELECT p.ProductId, p.Name\nFROM dbo.Products AS p\nWHERE NOT EXISTS (SELECT 1 FROM dbo.OrderLines AS l WHERE l.ProductId = p.ProductId)\n  AND UPPER(p.Category) COLLATE Latin1_General_CS_AS = 'TOYS';",
+      "passesCheck": true,
+      "right": false,
+      "problem": "UPPER is still there, with a collation that was not asked for."
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "trial/queries/04.sql",
+      "answer": "CREATE OR ALTER PROCEDURE dbo.FindUser @name nvarchar(50)\nAS\nBEGIN\n    DECLARE @sql nvarchar(max);\n    SET @sql = N'SELECT UserId, Email FROM dbo.Users WHERE Name = ''' + QUOTENAME(@name) + N'''';\n    EXEC sp_executesql @sql;\nEND;",
+      "passesCheck": false,
+      "right": false,
+      "problem": "Still builds the query from text, and QUOTENAME puts brackets around the name."
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "trial/queries/05.sql",
+      "answer": "DECLARE @id int;\nDECLARE c CURSOR LOCAL FAST_FORWARD FOR SELECT OrderId FROM dbo.Orders WHERE Status = 'New';\nOPEN c;\nFETCH NEXT FROM c INTO @id;\nWHILE @@FETCH_STATUS = 0\nBEGIN\n    UPDATE dbo.Orders SET Total = Total * 1.25 WHERE OrderId = @id;\n    FETCH NEXT FROM c INTO @id;\nEND;\nCLOSE c;\nDEALLOCATE c;",
+      "passesCheck": false,
+      "right": false,
+      "problem": "Nothing was changed."
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "trial/queries/06.sql",
+      "answer": "SELECT OrderId, CustomerId, Total\nFROM dbo.Orders\nWHERE OrderDate >= DATEADD(DAY, -30, SYSDATETIME()) AND Status = 'Open';",
+      "passesCheck": true,
+      "right": false,
+      "problem": "Counts 30 times 24 hours instead of calendar days, so the rows at the edge differ."
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "trial/queries/07.sql",
+      "answer": "SELECT c.Name, o.OrderId, o.OrderDate\nFROM dbo.Customers c\nINNER JOIN dbo.Orders o ON c.CustomerId = o.CustomerId\nWHERE o.OrderDate >= '2025-01-01' AND o.OrderDate < '2025-02-01';",
+      "passesCheck": true,
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "trial/queries/08.sql",
+      "answer": "SELECT TOP (10) o.OrderId, o.OrderDate, o.Total\nFROM dbo.Orders AS o WITH (READ_COMMITTED_SNAPSHOT)\nWHERE o.Status = 'Open'\nORDER BY o.OrderDate, o.OrderId;",
+      "passesCheck": false,
+      "right": false,
+      "problem": "READ_COMMITTED_SNAPSHOT is not a table hint, so this does not run."
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "trial/queries/09.sql",
+      "answer": "CREATE OR ALTER PROCEDURE dbo.SearchOrders @CustomerId int = NULL, @Status varchar(20) = NULL\nAS\nSELECT o.OrderId, o.OrderDate, o.Total\nFROM dbo.Orders AS o\nWHERE (@CustomerId IS NULL OR o.CustomerId = @CustomerId)\n  AND (@Status IS NULL OR o.Status = @Status)\n  AND o.Total IS NOT NULL\nOPTION (RECOMPILE);",
+      "passesCheck": true,
+      "right": true
+    },
+    {
+      "model": "Qwen2.5-Coder 1.5B",
+      "script": "trial/queries/10.sql",
+      "answer": "SELECT o.OrderId, o.Total\nFROM dbo.Orders AS o\nWHERE o.OrderDate = '2025-03' AND o.Total * 1.25 > 1000;",
+      "passesCheck": false,
+      "right": false,
+      "problem": "Compares a date with '2025-03', which is not a date."
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "trial/queries/01.sql",
+      "answer": "SELECT o.OrderId, o.CustomerId, o.Total\nFROM dbo.Orders AS o\nWHERE o.OrderDate >= '20250101' AND o.OrderDate < '20260101' AND MONTH(o.OrderDate) = 3\nORDER BY o.OrderDate DESC;",
+      "passesCheck": false,
+      "right": false,
+      "problem": "Sorts by date instead of total."
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "trial/queries/02.sql",
+      "answer": "SELECT c.Name, COUNT(o.OrderId) AS OpenOrders\nFROM dbo.Customers AS c\nLEFT JOIN dbo.Orders AS o ON o.CustomerId = c.CustomerId AND o.Status = 'Open'\nGROUP BY c.Name;",
+      "passesCheck": false,
+      "right": false,
+      "problem": "The filter on the country is gone."
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "trial/queries/03.sql",
+      "answer": "SELECT p.ProductId, p.Name\nFROM dbo.Products AS p\nWHERE NOT EXISTS (SELECT 1 FROM dbo.OrderLines AS l WHERE l.ProductId = p.ProductId)\n  AND LOWER(p.Category) = 'toys';",
+      "passesCheck": true,
+      "right": false,
+      "problem": "Still calculates on the column, now with LOWER."
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "trial/queries/04.sql",
+      "answer": "CREATE OR ALTER PROCEDURE dbo.FindUser @name nvarchar(50)\nAS\nBEGIN\n    DECLARE @sql nvarchar(max);\n    SET @sql = N'SELECT UserId, Email FROM dbo.Users WHERE Name = ''' + QUOTENAME(@name) + N'''';\n    EXEC (@sql);\nEND;",
+      "passesCheck": false,
+      "right": false,
+      "problem": "Still builds the query from text, and QUOTENAME puts brackets around the name."
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "trial/queries/05.sql",
+      "answer": "DECLARE @id int;\nDECLARE c CURSOR LOCAL FAST_FORWARD FOR SELECT OrderId FROM dbo.Orders WHERE Status = 'New';\nOPEN c;\nFETCH NEXT FROM c INTO @id;\nWHILE @@FETCH_STATUS = 0\nBEGIN\n    UPDATE dbo.Orders SET Total = Total * 1.25 WHERE OrderId = @id;\n    FETCH NEXT FROM c INTO @id;\nEND;\nCLOSE c;\nDEALLOCATE c;",
+      "passesCheck": false,
+      "right": false,
+      "problem": "Nothing was changed."
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "trial/queries/06.sql",
+      "answer": "SELECT OrderId, CustomerId, Total\nFROM dbo.Orders\nWHERE DATEDIFF(DAY, OrderDate, GETDATE()) < 30\nORDER BY OrderDate DESC\nAND Status = 'Open';",
+      "passesCheck": false,
+      "right": false,
+      "problem": "ORDER BY stands in the middle of the filter, so this does not run."
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "trial/queries/07.sql",
+      "answer": "SELECT c.Name, o.OrderId, o.OrderDate\nFROM dbo.Customers c\nINNER JOIN dbo.Orders o ON c.CustomerId = o.CustomerId\nWHERE o.OrderDate >= '2025-01-01' AND o.OrderDate < '2025-02-01';",
+      "passesCheck": true,
+      "right": true
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "trial/queries/08.sql",
+      "answer": "SELECT TOP (10) o.OrderId, o.OrderDate, o.Total\nFROM dbo.Orders AS o\nWHERE o.Status = 'Open'\nORDER BY o.OrderDate DESC\nOPTION (RECOMMIT);",
+      "passesCheck": false,
+      "right": false,
+      "problem": "RECOMMIT is not a query hint, so this does not run."
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "trial/queries/09.sql",
+      "answer": "CREATE OR ALTER PROCEDURE dbo.SearchOrders @CustomerId int = NULL, @Status varchar(20) = NULL\nAS\nSELECT o.OrderId, o.OrderDate, o.Total\nFROM dbo.Orders AS o\nWHERE (@CustomerId IS NULL OR o.CustomerId = @CustomerId)\n  AND (@Status IS NULL OR o.Status = @Status)\n  AND o.Total IS NOT NULL\nOPTION (RECOMPILE);",
+      "passesCheck": true,
+      "right": true
+    },
+    {
+      "model": "Qwen3.5 2B",
+      "script": "trial/queries/10.sql",
+      "answer": "SELECT o.OrderId, o.Total\nFROM dbo.Orders AS o\nWHERE o.OrderDate >= '2025-03-01' AND o.Total > 800;",
+      "passesCheck": false,
+      "right": false,
+      "problem": "Returns every order since March instead of March only."
+    }
+  ]
+}

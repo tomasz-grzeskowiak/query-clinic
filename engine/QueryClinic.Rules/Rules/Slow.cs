@@ -347,7 +347,7 @@ public sealed class RowByRow : Rule
         "row-by-row",
         "Works through rows one at a time",
         Severity.Medium, Group.Slow,
-        "SQL Server is built to handle whole sets of rows. A loop pays the cost of a statement for each row, which turns seconds into hours on large tables.",
+        "SQL Server is built to handle whole sets of rows. A loop pays the cost of a statement for each row, which can turn a second into a minute.",
         "Try to say it in one statement: UPDATE ... FROM, a window function or a recursive CTE. For big changes, work in batches of a few thousand rows.",
         Learn + "relational-databases/cursors",
         "DECLARE order_cursor CURSOR LOCAL FAST_FORWARD FOR\n    SELECT OrderId FROM dbo.Orders WHERE Status = 'New';",

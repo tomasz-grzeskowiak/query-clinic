@@ -1,0 +1,242 @@
+{
+  "server": "SQL Server 2025",
+  "version": "17.0.5015.4",
+  "measured": "2026-12-19",
+  "runs": 7,
+  "customers": 50000,
+  "orders": 2000000,
+  "cases": [
+    {
+      "rule": "function-on-column",
+      "ownFix": true,
+      "sameRows": true,
+      "before": {
+        "sql": "SELECT OrderId, Total\nFROM dbo.Orders\nWHERE YEAR(OrderDate) = 2025 AND MONTH(OrderDate) = 3;",
+        "rows": 56568,
+        "pages": 6366,
+        "cpu": 552,
+        "ms": 81.5
+      },
+      "after": {
+        "sql": "SELECT OrderId, Total\nFROM dbo.Orders\nWHERE OrderDate >= '20250301' AND OrderDate < '20250401';",
+        "rows": 56568,
+        "pages": 179,
+        "cpu": 15,
+        "ms": 42.5
+      }
+    },
+    {
+      "rule": "optional-parameter",
+      "ownFix": true,
+      "sameRows": true,
+      "setting": "SQL Server 2022 behaviour",
+      "before": {
+        "sql": "SELECT OrderId, OrderDate, Total\nFROM dbo.Orders\nWHERE (@customer IS NULL OR CustomerId = @customer);",
+        "rows": 45,
+        "pages": 6550,
+        "cpu": 769,
+        "ms": 90
+      },
+      "after": {
+        "sql": "SELECT OrderId, OrderDate, Total\nFROM dbo.Orders\nWHERE (@customer IS NULL OR CustomerId = @customer)\nOPTION (RECOMPILE);",
+        "rows": 45,
+        "pages": 19,
+        "cpu": 3,
+        "ms": 3.8
+      }
+    },
+    {
+      "rule": "optional-parameter",
+      "ownFix": true,
+      "sameRows": true,
+      "setting": "SQL Server 2025 behaviour",
+      "before": {
+        "sql": "SELECT OrderId, OrderDate, Total\nFROM dbo.Orders\nWHERE (@customer IS NULL OR CustomerId = @customer);",
+        "rows": 45,
+        "pages": 3,
+        "cpu": 0,
+        "ms": 1
+      },
+      "after": {
+        "sql": "SELECT OrderId, OrderDate, Total\nFROM dbo.Orders\nWHERE (@customer IS NULL OR CustomerId = @customer)\nOPTION (RECOMPILE);",
+        "rows": 45,
+        "pages": 19,
+        "cpu": 1,
+        "ms": 1.9
+      }
+    },
+    {
+      "rule": "select-star",
+      "ownFix": false,
+      "sameRows": true,
+      "before": {
+        "sql": "SELECT *\nFROM dbo.Orders\nWHERE CustomerId = 4242;",
+        "rows": 45,
+        "pages": 171,
+        "cpu": 0,
+        "ms": 1.4
+      },
+      "after": {
+        "sql": "SELECT OrderId, OrderDate, Total\nFROM dbo.Orders\nWHERE CustomerId = 4242;",
+        "rows": 45,
+        "pages": 3,
+        "cpu": 0,
+        "ms": 0.9
+      }
+    },
+    {
+      "rule": "row-by-row",
+      "ownFix": false,
+      "sameRows": true,
+      "setting": "each change saved on its own",
+      "before": {
+        "sql": "DECLARE @id int;\nDECLARE new_orders CURSOR LOCAL FAST_FORWARD FOR\n    SELECT OrderId FROM dbo.Orders WHERE Status = 'New';\nOPEN new_orders;\nFETCH NEXT FROM new_orders INTO @id;\nWHILE @@FETCH_STATUS = 0\nBEGIN\n    UPDATE dbo.Orders SET Status = 'Ready' WHERE OrderId = @id;\n    FETCH NEXT FROM new_orders INTO @id;\nEND;\nCLOSE new_orders;\nDEALLOCATE new_orders;",
+        "rows": 20000,
+        "pages": 341404,
+        "cpu": 2803,
+        "ms": 21254.8
+      },
+      "after": {
+        "sql": "UPDATE dbo.Orders\nSET Status = 'Ready'\nWHERE Status = 'New';",
+        "rows": 20000,
+        "pages": 196837,
+        "cpu": 379,
+        "ms": 301.6
+      }
+    },
+    {
+      "rule": "row-by-row",
+      "ownFix": false,
+      "sameRows": true,
+      "setting": "all in one transaction",
+      "before": {
+        "sql": "BEGIN TRANSACTION;\nDECLARE @id int;\nDECLARE new_orders CURSOR LOCAL FAST_FORWARD FOR\n    SELECT OrderId FROM dbo.Orders WHERE Status = 'New';\nOPEN new_orders;\nFETCH NEXT FROM new_orders INTO @id;\nWHILE @@FETCH_STATUS = 0\nBEGIN\n    UPDATE dbo.Orders SET Status = 'Ready' WHERE OrderId = @id;\n    FETCH NEXT FROM new_orders INTO @id;\nEND;\nCLOSE new_orders;\nDEALLOCATE new_orders;\nCOMMIT;",
+        "rows": 20000,
+        "pages": 341408,
+        "cpu": 561,
+        "ms": 585.8
+      },
+      "after": {
+        "sql": "BEGIN TRANSACTION;\nUPDATE dbo.Orders\nSET Status = 'Ready'\nWHERE Status = 'New';\nCOMMIT;",
+        "rows": 20000,
+        "pages": 196831,
+        "cpu": 250,
+        "ms": 270.7
+      }
+    },
+    {
+      "rule": "union-distinct",
+      "ownFix": false,
+      "sameRows": true,
+      "before": {
+        "sql": "SELECT OrderId, Total FROM dbo.Orders WHERE OrderDate < '20240101'\nUNION\nSELECT OrderId, Total FROM dbo.Orders WHERE OrderDate >= '20250101';",
+        "rows": 1332118,
+        "pages": 4165,
+        "cpu": 2899,
+        "ms": 2984.1
+      },
+      "after": {
+        "sql": "SELECT OrderId, Total FROM dbo.Orders WHERE OrderDate < '20240101'\nUNION ALL\nSELECT OrderId, Total FROM dbo.Orders WHERE OrderDate >= '20250101';",
+        "rows": 1332118,
+        "pages": 4165,
+        "cpu": 459,
+        "ms": 736.7
+      }
+    },
+    {
+      "rule": "count-instead-of-exists",
+      "ownFix": true,
+      "sameRows": true,
+      "before": {
+        "sql": "SELECT c.CustomerId\nFROM dbo.Customers AS c\nWHERE (SELECT COUNT(*) FROM dbo.Orders AS o WHERE o.CustomerId = c.CustomerId) > 0;",
+        "rows": 44955,
+        "pages": 8330,
+        "cpu": 2283,
+        "ms": 197.9
+      },
+      "after": {
+        "sql": "SELECT c.CustomerId\nFROM dbo.Customers AS c\nWHERE EXISTS (SELECT 1 FROM dbo.Orders AS o WHERE o.CustomerId = c.CustomerId);",
+        "rows": 44955,
+        "pages": 8330,
+        "cpu": 2535,
+        "ms": 201.1
+      }
+    },
+    {
+      "rule": "not-in-null",
+      "ownFix": true,
+      "sameRows": false,
+      "before": {
+        "sql": "SELECT c.CustomerId, c.Name\nFROM dbo.Customers AS c\nWHERE c.CustomerId NOT IN (SELECT o.CustomerId FROM dbo.Orders AS o);",
+        "rows": 0,
+        "pages": 8426,
+        "cpu": 2165,
+        "ms": 209.8
+      },
+      "after": {
+        "sql": "SELECT c.CustomerId, c.Name\nFROM dbo.Customers AS c\nWHERE NOT EXISTS (SELECT 1 FROM dbo.Orders AS o WHERE o.CustomerId = c.CustomerId);",
+        "rows": 5045,
+        "pages": 8330,
+        "cpu": 1820,
+        "ms": 184.6
+      }
+    },
+    {
+      "rule": "equals-null",
+      "ownFix": true,
+      "sameRows": false,
+      "before": {
+        "sql": "SELECT OrderId\nFROM dbo.Orders\nWHERE ShippedDate = NULL;",
+        "rows": 0,
+        "pages": 0,
+        "cpu": 0,
+        "ms": 1.8
+      },
+      "after": {
+        "sql": "SELECT OrderId\nFROM dbo.Orders\nWHERE ShippedDate IS NULL;",
+        "rows": 20000,
+        "pages": 43,
+        "cpu": 3,
+        "ms": 8.1
+      }
+    },
+    {
+      "rule": "between-dates",
+      "ownFix": true,
+      "sameRows": false,
+      "before": {
+        "sql": "SELECT OrderId, Total\nFROM dbo.Orders\nWHERE OrderDate BETWEEN '20250101' AND '20250131';",
+        "rows": 54746,
+        "pages": 175,
+        "cpu": 20,
+        "ms": 31.5
+      },
+      "after": {
+        "sql": "SELECT OrderId, Total\nFROM dbo.Orders\nWHERE OrderDate >= '20250101' AND OrderDate < '20250201';",
+        "rows": 56567,
+        "pages": 181,
+        "cpu": 18,
+        "ms": 30.8
+      }
+    },
+    {
+      "rule": "outer-join-filtered",
+      "ownFix": false,
+      "sameRows": false,
+      "before": {
+        "sql": "SELECT c.CustomerId, o.OrderId\nFROM dbo.Customers AS c\nLEFT JOIN dbo.Orders AS o ON o.CustomerId = c.CustomerId\nWHERE o.Status = 'New';",
+        "rows": 20000,
+        "pages": 387,
+        "cpu": 22,
+        "ms": 26.2
+      },
+      "after": {
+        "sql": "SELECT c.CustomerId, o.OrderId\nFROM dbo.Customers AS c\nLEFT JOIN dbo.Orders AS o\n    ON o.CustomerId = c.CustomerId AND o.Status = 'New';",
+        "rows": 69550,
+        "pages": 387,
+        "cpu": 31,
+        "ms": 40.3
+      }
+    }
+  ]
+}

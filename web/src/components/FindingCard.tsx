@@ -1,5 +1,6 @@
 import { changedLines } from '../lib/edits.ts'
 import type { Fix } from '../lib/engine-types.ts'
+import { measuredLine } from '../lib/measured.ts'
 import { shareText, urgency, type Problem } from '../lib/groups.ts'
 
 interface Props {
@@ -13,6 +14,7 @@ interface Props {
 export function FindingCard({ problem, sql, active, onShow, onFix }: Props) {
   const { rule, severity, places } = problem
   const texts = shareText(places)
+  const measured = measuredLine(rule.id)
   // Advice that is the same everywhere is said once, after the places.
   const shared =
     texts.length > 1 && new Set(places.map((p) => p.finding.advice ?? rule.advice)).size === 1
@@ -60,6 +62,7 @@ export function FindingCard({ problem, sql, active, onShow, onFix }: Props) {
       <details>
         <summary>Why it matters</summary>
         <p>{rule.why}</p>
+        {measured && <p>{measured}</p>}
         <p>
           <a href={rule.docs} target="_blank" rel="noreferrer">
             Read more at Microsoft Learn
