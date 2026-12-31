@@ -41,16 +41,20 @@ let same = 0
 const saved = describe.filter((a) => a.model === model.name)
 for (const { script: name, answer } of saved) {
   await page.getByRole('textbox', { name: 'T-SQL query' }).fill(script(name))
+  await page.waitForTimeout(500) // the page takes over the text a moment after the typing stops
   await page.getByRole('button', { name: 'Read it back to me' }).click()
-  await ready.waitFor({ timeout: 60_000 })
+  await page.locator('.answer[aria-busy="false"]').waitFor({ timeout: 60_000 })
+  if (await page.getByText('The query has changed since then.').isVisible())
+    throw new Error(`${name}: the answer belongs to another query`)
   const now = (await page.locator('.answer p').first().innerText()).trim()
   if (now === answer) same++
   else console.log(`${name}\n  saved: ${answer}\n  now:   ${now}\n`)
 }
 console.log(`${same} of ${saved.length} answers are the same as the saved ones.`)
-console.log(
-  'The others need a new verdict in trial/results.json. Another graphics card can change them.',
-)
+if (same < saved.length)
+  console.log(
+    'The others need a new verdict in trial/results.json. Another graphics card can change them.',
+  )
 
 await browser.close()
 await server.close()

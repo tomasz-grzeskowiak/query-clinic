@@ -46,3 +46,5 @@ npm run trial
 
 This downloads the model that the page uses (840 MB), asks it to describe all 55 scripts and prints every answer
 that differs from the saved one. The rewriting is not repeated, because the page no longer does it.
+
+A repeat on 2026-12-31, on the same computer, gave the same 55 answers.
